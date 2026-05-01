@@ -1,0 +1,82 @@
+=================================================================
+WEEK 3 - PROJECT 3: COVID-19 Data Analysis
+Syntecxhub Data Science Internship
+=================================================================
+
+DATASET
+-------
+Countries : India, USA, Brazil, UK, Germany, South Africa
+Period    : January 22, 2020 to June 30, 2022
+Records   : 5,346 rows x 9 columns
+Features  : Date, Country, Confirmed, Deaths, Recovered,
+            Daily_Cases, Population_M, Active, Cases_Per_Million
+
+COUNTRY SUMMARY
+---------------
+Country        Total Confirmed  Peak Daily   Death Rate
+India          ~84.4 Million    ~400K/day    ~1.5%
+USA            ~85.1 Million    ~800K/day    ~1.5%
+Brazil         ~21.5 Million    ~200K/day    ~1.5%
+UK             ~18.9 Million    ~200K/day    ~1.5%
+Germany        ~13.2 Million    ~120K/day    ~1.5%
+South Africa   ~3.6 Million     ~27K/day     ~1.5%
+
+WAVE ANALYSIS
+-------------
+Wave 1 (Early 2020):
+  - All countries experienced initial surge April-May 2020
+  - USA and Brazil showed earlier and steeper rises
+
+Wave 2 (Late 2020 - Early 2021):
+  - India's devastating second wave peaked May 2021 (~400K/day)
+  - UK and Germany peaked Jan 2021 due to Alpha variant
+
+Wave 3 (Jan 2022 - Omicron):
+  - USA saw its highest ever spike (800K/day) in Jan 2022
+  - All countries hit new peaks due to Omicron's high transmissibility
+  - Death rates remained comparatively lower than Wave 2
+
+ROLLING AVERAGE INSIGHT
+------------------------
+  7-day rolling average smooths weekend reporting dips and
+  random noise, revealing true trend direction.
+  14-day average further smooths for macro trend visibility.
+  Both are critical for accurate peak identification.
+
+KEY FINDINGS
+------------
+1. USA had the highest absolute daily cases (800K peak, Jan 2022)
+   but this was the Omicron wave with lower fatality.
+
+2. India's Wave 2 (May 2021) was the deadliest in terms of
+   case load relative to its healthcare capacity.
+
+3. Normalised by population (Cases Per Million), UK and Germany
+   actually outpaced India significantly, showing that smaller
+   countries with high testing rates reported more proportionally.
+
+4. South Africa showed earlier waves aligned with new variant
+   emergence (Beta, Delta), making it a useful early indicator.
+
+5. Weekend reporting effect clearly visible in raw daily data,
+   emphasising the importance of rolling averages.
+
+REPRODUCTION INSIGHT (Rt Proxy)
+---------------------------------
+  A simplified Rt proxy was computed as the ratio of 7-day
+  rolling average 7 days after vs. before the midpoint.
+  Values > 1.0 indicate epidemic growth; < 1.0 indicate decline.
+  All countries showed Rt > 1.5 during peak wave periods
+  and Rt < 0.8 during post-wave troughs.
+
+CHARTS GENERATED
+----------------
+  01_daily_cases_per_country.png     - Raw + 7d rolling per country
+  02_country_comparison_rolling_avg.png - All 6 countries on one plot
+  03_cumulative_cases_comparison.png - Absolute + per million
+  04_peak_detection.png              - Annotated wave peaks
+  05_weekly_heatmap.png              - Calendar heatmap
+  06_death_rate_comparison.png       - Mortality & reproduction insight
+  07_india_deep_dive.png             - Full India analysis (4 subplots)
+  covid_analysis_report.xlsx         - 5-sheet Excel report
+=================================================================
